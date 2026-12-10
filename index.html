@@ -353,6 +353,13 @@
       .visit-price .vp-label { font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
       .visit-price .vp-value { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 1.7rem; line-height: 1; }
       .visit-price .vp-note { font-weight: 600; font-size: .92rem; flex: 1; min-width: 12rem; }
+      .ag-hours {
+        border: 1.5px solid var(--amber); border-radius: 14px;
+        background: var(--field-bg); padding: 14px 18px; margin-top: 16px;
+      }
+      .ag-hours strong { display: block; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1rem; }
+      .ag-hours p { margin-top: 4px; font-weight: 600; font-size: .95rem; color: var(--ink-soft); }
+      .ag-hours a { font-weight: 800; white-space: nowrap; }
 
       /* ---------- Avaliações no Google ---------- */
       .g-summary {
@@ -818,6 +825,11 @@
             <span class="vp-note">Valor abatido do total quando você fecha o serviço com a gente — e você já sabe quanto custa antes de pedir o agendamento.</span>
           </div>
 
+          <div class="ag-hours">
+            <strong>Horário de atendimento: segunda a sexta, das 07:30 às 16:00</strong>
+            <p>Os agendamentos normais são só de segunda a sexta, nesse horário. <strong>Sábado e domingo o atendimento é só para urgência</strong> — nesses dias, chame direto no WhatsApp: <a href="https://wa.me/5583993220393?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20EletriZero%20e%20preciso%20de%20um%20atendimento%20de%20urg%C3%AAncia." target="_blank" rel="noopener">(83) 99322-0393</a>.</p>
+          </div>
+
           <span class="ag-label" id="lbl-ag-servico">1 · Qual serviço você quer agendar?</span>
           <div class="ag-chips" role="group" aria-labelledby="lbl-ag-servico" id="ag-chips">
             <button type="button" class="ag-chip" data-servico="Instalação de ar-condicionado" aria-pressed="true">Instalação de ar-condicionado</button>
@@ -830,7 +842,7 @@
           <div id="ag-body">
             <span class="ag-label" id="lbl-ag-dia">2 · Escolha o dia</span>
             <div class="ag-days" role="group" aria-labelledby="lbl-ag-dia" id="ag-days"></div>
-            <p class="ag-note">Agenda aberta até quinta-feira, 17 de dezembro. A partir de sexta-feira, 18 de dezembro, a EletriZero entra em recesso e retorna em janeiro — por isso nenhum dia depois do dia 17 aparece aqui.</p>
+            <p class="ag-note">Agenda aberta até quinta-feira, 17 de dezembro. A partir de sexta-feira, 18 de dezembro, a EletriZero entra em recesso e retorna em janeiro — por isso nenhum dia depois do dia 17 aparece aqui. Sábado e domingo aparecem marcados como “só urgência”: nesses dias não há agendamento normal, só atendimento de urgência pelo WhatsApp.</p>
 
             <span class="ag-label" id="lbl-ag-hora">3 · Escolha a hora</span>
             <div class="ag-times" role="group" aria-labelledby="lbl-ag-hora" id="ag-times"></div>
@@ -1158,9 +1170,12 @@
            nada é confirmado automaticamente pelo site.
            A agenda mostra os dias de hoje até 17/12/2026: a partir de
            18/12/2026 a EletriZero está em recesso (retorno em janeiro),
-           então nenhum dia dessa data em diante entra na lista. */
+           então nenhum dia dessa data em diante entra na lista.
+           O atendimento normal é de segunda a sexta, das 07:30 às 16:00:
+           os horários abaixo ficam dentro dessa faixa, e sábado e domingo
+           não oferecem agendamento — nesses dias, só urgência pelo WhatsApp. */
         var RECESSO = new Date(2026, 11, 18); /* 18 de dezembro de 2026 */
-        var HORAS = ['08:00', '10:00', '13:00', '15:00', '17:00'];
+        var HORAS = ['07:30', '09:00', '10:30', '12:00', '13:30', '15:00'];
         var DIAS_SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
         var DIAS_CURTO = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
         var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -1189,7 +1204,8 @@
         }
 
         /* Monta a lista de dias: de hoje até a véspera do recesso,
-           no máximo 14 dias. Domingo aparece como fechado. */
+           no máximo 14 dias. Sábado e domingo aparecem como
+           "só urgência", sem horários de agendamento. */
         var hoje = new Date();
         hoje.setHours(0, 0, 0, 0);
         var dias = [];
@@ -1206,13 +1222,13 @@
         }
 
         dias.forEach(function (d) {
-          var fechado = d.getDay() === 0;
+          var fechado = d.getDay() === 0 || d.getDay() === 6;
           var b = document.createElement('button');
           b.type = 'button';
           if (fechado) {
             b.className = 'ag-day closed';
             b.disabled = true;
-            b.setAttribute('aria-label', dataLonga(d) + ' — fechado');
+            b.setAttribute('aria-label', dataLonga(d) + ' — atendimento só para urgência');
           } else {
             b.className = 'ag-day';
             b.setAttribute('aria-pressed', 'false');
@@ -1233,7 +1249,7 @@
           dnum.textContent = d.getDate() + ' de ' + MESES[d.getMonth()];
           var dnote = document.createElement('span');
           dnote.className = 'dnote';
-          dnote.textContent = fechado ? 'Fechado' : (mesmoDia(d, hoje) ? 'Hoje' : 'Horários para pedir');
+          dnote.textContent = fechado ? 'Só urgência' : (mesmoDia(d, hoje) ? 'Hoje' : 'Horários para pedir');
           b.appendChild(dow);
           b.appendChild(dnum);
           b.appendChild(dnote);
@@ -1326,9 +1342,9 @@
           }
         });
 
-        /* Pré-seleciona o primeiro dia aberto e o primeiro horário dele. */
+        /* Pré-seleciona o primeiro dia aberto (segunda a sexta) e o primeiro horário dele. */
         for (var j = 0; j < dias.length; j++) {
-          if (dias[j].getDay() !== 0) { diaSel = dias[j]; break; }
+          if (dias[j].getDay() !== 0 && dias[j].getDay() !== 6) { diaSel = dias[j]; break; }
         }
         pintarDias();
         pintarHoras();
