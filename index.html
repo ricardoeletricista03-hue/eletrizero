@@ -251,39 +251,7 @@
         font-family: "Manrope", sans-serif; pointer-events: none;
       }
 
-      /* ---------- Quote builder ---------- */
-      .quote {
-        background: var(--navy-deep); color: #eef5fb;
-        border-radius: 24px; padding: 30px 22px; margin-top: 14px;
-      }
-      .quote h2 { font-size: clamp(1.6rem, 4.4vw, 2.2rem); font-weight: 800; }
-      .quote > p { margin-top: 10px; color: #b9cede; max-width: 36rem; }
-      .q-label { display: block; font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: #8fb0cc; margin: 24px 0 10px; }
-      .chips { display: flex; flex-wrap: wrap; gap: 9px; }
-      .chip {
-        min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
-        background: transparent; color: #eef5fb; border: 1.5px solid #3d5a76;
-        font-family: "Manrope", sans-serif; font-weight: 700; font-size: .95rem;
-      }
-      .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
-      .q-grid { display: grid; gap: 0; }
-      @media (min-width: 880px) { .q-grid { grid-template-columns: 1fr 1fr; gap: 0 34px; } }
-      .q-field select, .q-field textarea {
-        width: 100%; min-height: 48px; border-radius: 12px; border: 1.5px solid #3d5a76;
-        background: #0a2438; color: #eef5fb; padding: 12px 14px;
-        font-family: "Manrope", sans-serif; font-size: 1rem; font-weight: 600;
-      }
-      .q-field textarea { min-height: 96px; resize: vertical; }
-      .q-preview {
-        margin-top: 26px; background: #0a2438; border: 1.5px dashed #3d5a76;
-        border-radius: 14px; padding: 18px;
-      }
-      .q-preview .q-label { margin-top: 0; }
-      .q-preview p { white-space: pre-wrap; font-size: 1rem; color: #e6eff7; }
-      .q-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
       .btn-blue { background: var(--brand); color: #fff; }
-      .btn-line { background: transparent; color: #eef5fb; border: 1.5px solid #3d5a76; }
-      .copy-msg { align-self: center; font-weight: 700; color: var(--amber); min-height: 1.4em; }
 
       /* ---------- Agendamento ---------- */
       .agenda {
@@ -462,7 +430,6 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
               Pedir orçamento pelo WhatsApp
             </a>
-            <a class="btn btn-ghost" href="#orcamento">Montar meu pedido</a>
             <a class="btn btn-ghost" href="#servicos">Ver os serviços</a>
           </div>
           <p class="hero-wa-line">WhatsApp: <a href="https://wa.me/5583993220393" target="_blank" rel="noopener">(83) 99322-0393</a></p>
@@ -500,7 +467,7 @@
         <div class="visit-price" style="margin: 0 0 22px;">
           <span class="vp-label">Visita técnica</span>
           <span class="vp-value">R$ 150</span>
-          <span class="vp-note">Valor abatido do total quando você fecha o serviço com a gente — sem surpresa na hora de agendar.</span>
+          <span class="vp-note">Só para os serviços que precisam de visita técnica. O valor é abatido do total quando você fecha o serviço com a gente. Para outros serviços, o orçamento é feito pelo WhatsApp, sem custo.</span>
         </div>
 
         <article class="svc">
@@ -764,54 +731,6 @@
       </div>
     </section>
 
-    <!-- ================= QUOTE BUILDER ================= -->
-    <section id="orcamento">
-      <div class="wrap">
-        <div class="quote">
-          <h2>Monte seu pedido de orçamento</h2>
-          <p>Escolha o serviço, a cidade e conte o que você precisa. A mensagem fica pronta e vai direto para o WhatsApp da EletriZero — (83) 99322-0393 — já preenchida, é só apertar enviar.</p>
-
-          <span class="q-label" id="lbl-servico">1 · Qual serviço você precisa?</span>
-          <div class="chips" role="group" aria-labelledby="lbl-servico" id="svc-chips">
-            <button type="button" class="chip" data-servico="Instalação de ar-condicionado" aria-pressed="true">Instalação de ar-condicionado</button>
-            <button type="button" class="chip" data-servico="Infraestrutura para ar-condicionado" aria-pressed="false">Infraestrutura</button>
-            <button type="button" class="chip" data-servico="Higienização de ar-condicionado" aria-pressed="false">Higienização</button>
-            <button type="button" class="chip" data-servico="Manutenção de ar-condicionado" aria-pressed="false">Manutenção</button>
-            <button type="button" class="chip" data-servico="Serviço elétrico" aria-pressed="false">Serviço elétrico</button>
-          </div>
-
-          <div class="q-grid">
-            <div class="q-field">
-              <label class="q-label" for="q-cidade">2 · Sua cidade</label>
-              <select id="q-cidade">
-                <option value="João Pessoa">João Pessoa</option>
-                <option value="Bananeiras">Bananeiras</option>
-                <option value="outra cidade da região">Outra cidade da região</option>
-              </select>
-            </div>
-            <div class="q-field">
-              <label class="q-label" for="q-detalhe">3 · Detalhes (opcional)</label>
-              <textarea id="q-detalhe" placeholder="Ex.: split de 12.000 BTUs no quarto, prédio sem infraestrutura"></textarea>
-            </div>
-          </div>
-
-          <div class="q-preview">
-            <span class="q-label">Sua mensagem</span>
-            <p id="q-texto"></p>
-          </div>
-
-          <div class="q-actions">
-            <a class="btn btn-wa" id="q-whats" href="https://wa.me/5583993220393" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-              Enviar pelo WhatsApp
-            </a>
-            <button type="button" class="btn btn-line" id="q-copiar">Copiar mensagem</button>
-            <span class="copy-msg" id="q-msg" role="status" aria-live="polite"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= AGENDAMENTO ================= -->
     <section id="agendar">
       <div class="wrap">
@@ -822,7 +741,7 @@
           <div class="visit-price">
             <span class="vp-label">Visita técnica</span>
             <span class="vp-value">R$ 150</span>
-            <span class="vp-note">Valor abatido do total quando você fecha o serviço com a gente — e você já sabe quanto custa antes de pedir o agendamento.</span>
+            <span class="vp-note">Só para os serviços que precisam de visita técnica. O valor é abatido do total quando você fecha o serviço com a gente. Para outros serviços, o orçamento é feito pelo WhatsApp, sem custo.</span>
           </div>
 
           <div class="ag-hours">
@@ -920,67 +839,6 @@
       <span class="wa-float-txt">Orçamento no WhatsApp</span>
     </a>
 
-    <script>
-      (function () {
-        var chips = Array.prototype.slice.call(document.querySelectorAll('#svc-chips .chip'));
-        var cidade = document.getElementById('q-cidade');
-        var detalhe = document.getElementById('q-detalhe');
-        var texto = document.getElementById('q-texto');
-        var copiar = document.getElementById('q-copiar');
-        var whats = document.getElementById('q-whats');
-        var msg = document.getElementById('q-msg');
-        var servico = 'Instalação de ar-condicionado';
-
-        function montar() {
-          var linhas = [
-            'Olá! Vim pelo site da EletriZero e quero um orçamento.',
-            '',
-            'Serviço: ' + servico,
-            'Cidade: ' + cidade.value
-          ];
-          var d = detalhe.value.replace(/\s+/g, ' ').trim();
-          if (d) linhas.push('Detalhes: ' + d);
-          linhas.push('', 'Pode me passar mais informações? Obrigado!');
-          texto.textContent = linhas.join('\n');
-          whats.href = 'https://wa.me/5583993220393?text=' + encodeURIComponent(texto.textContent);
-          msg.textContent = '';
-        }
-
-        chips.forEach(function (chip) {
-          chip.addEventListener('click', function () {
-            chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
-            chip.setAttribute('aria-pressed', 'true');
-            servico = chip.getAttribute('data-servico');
-            montar();
-          });
-        });
-        cidade.addEventListener('change', montar);
-        detalhe.addEventListener('input', montar);
-
-        copiar.addEventListener('click', function () {
-          var t = texto.textContent;
-          function ok() { msg.textContent = 'Mensagem copiada! Agora é só colar no WhatsApp.'; }
-          function fallback() {
-            var ta = document.createElement('textarea');
-            ta.value = t;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); ok(); }
-            catch (e) { msg.textContent = 'Selecione a mensagem acima e copie manualmente.'; }
-            document.body.removeChild(ta);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(t).then(ok, fallback);
-          } else {
-            fallback();
-          }
-        });
-
-        montar();
-      })();
-    </script>
     <script>
       (function () {
         /* ---------- Galeria em pastas ----------
