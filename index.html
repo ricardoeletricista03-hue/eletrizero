@@ -285,6 +285,75 @@
       .btn-line { background: transparent; color: #eef5fb; border: 1.5px solid #3d5a76; }
       .copy-msg { align-self: center; font-weight: 700; color: var(--amber); min-height: 1.4em; }
 
+      /* ---------- Agendamento ---------- */
+      .agenda {
+        background: var(--bg-raise); border: 1px solid var(--line);
+        border-radius: 24px; padding: 30px 22px; margin-top: 14px;
+        box-shadow: var(--shadow);
+      }
+      .agenda h2 { font-size: clamp(1.6rem, 4.4vw, 2.2rem); font-weight: 800; }
+      .agenda > p { margin-top: 10px; color: var(--ink-soft); max-width: 38rem; }
+      .ag-label { display: block; font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin: 24px 0 10px; }
+      .ag-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+      .ag-chip {
+        min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+        background: transparent; color: var(--ink); border: 1.5px solid var(--line);
+        font-family: "Manrope", sans-serif; font-weight: 700; font-size: .95rem;
+      }
+      .ag-chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+      .ag-days { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      @media (min-width: 700px) { .ag-days { grid-template-columns: repeat(3, 1fr); } }
+      .ag-day {
+        display: grid; gap: 1px; text-align: left; cursor: pointer;
+        background: var(--field-bg); color: var(--ink);
+        border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+        font-family: "Manrope", sans-serif;
+      }
+      .ag-day .dow { font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+      .ag-day .dnum { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.12rem; line-height: 1.2; }
+      .ag-day .dnote { font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
+      .ag-day[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+      .ag-day[aria-pressed="true"] .dow { color: var(--amber); }
+      .ag-day[aria-pressed="true"] .dnote { color: #b9cede; }
+      .ag-day.closed { opacity: .55; cursor: default; }
+      .ag-day.closed .dow { color: var(--ink-soft); }
+      .ag-times { display: flex; flex-wrap: wrap; gap: 9px; }
+      .ag-time {
+        min-height: 44px; min-width: 84px; padding: 10px 14px; border-radius: 12px; cursor: pointer;
+        background: var(--field-bg); color: var(--ink); border: 1.5px solid var(--line);
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1rem;
+      }
+      .ag-time[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+      .ag-field input, .ag-field select {
+        width: 100%; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line);
+        background: var(--field-bg); color: var(--ink); padding: 12px 14px;
+        font-family: "Manrope", sans-serif; font-size: 1rem; font-weight: 600;
+      }
+      .ag-grid { display: grid; gap: 0; }
+      @media (min-width: 880px) { .ag-grid { grid-template-columns: 1fr 1fr; gap: 0 34px; } }
+      .ag-preview {
+        margin-top: 26px; background: var(--field-bg); border: 1.5px dashed var(--line);
+        border-radius: 14px; padding: 18px;
+      }
+      .ag-preview .ag-label { margin-top: 0; }
+      .ag-preview p { white-space: pre-wrap; font-size: 1rem; color: var(--ink); }
+      .ag-note { margin-top: 14px; font-size: .92rem; font-weight: 600; color: var(--ink-soft); max-width: 38rem; }
+      .ag-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      .btn-line-dark { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .copy-msg-dark { align-self: center; font-weight: 700; color: var(--brand-dark); min-height: 1.4em; }
+      .ag-empty {
+        margin-top: 24px; border: 1.5px dashed var(--line); border-radius: 14px;
+        padding: 20px; font-weight: 600; color: var(--ink-soft);
+      }
+      .visit-price {
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        background: var(--amber); color: var(--amber-ink);
+        border-radius: 14px; padding: 14px 18px; margin-top: 20px;
+      }
+      .visit-price .vp-label { font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+      .visit-price .vp-value { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 1.7rem; line-height: 1; }
+      .visit-price .vp-note { font-weight: 600; font-size: .92rem; flex: 1; min-width: 12rem; }
+
       /* ---------- Avaliações no Google ---------- */
       .g-summary {
         background: var(--bg-raise); border: 1px solid var(--line);
@@ -419,6 +488,12 @@
         <div class="sec-head">
           <h2>O que a EletriZero faz por você</h2>
           <p>Do ponto elétrico à tubulação, do split novo à higienização do aparelho que você já tem: um só profissional resolve tudo.</p>
+        </div>
+
+        <div class="visit-price" style="margin: 0 0 22px;">
+          <span class="vp-label">Visita técnica</span>
+          <span class="vp-value">R$ 150</span>
+          <span class="vp-note">Valor abatido do total quando você fecha o serviço com a gente — sem surpresa na hora de agendar.</span>
         </div>
 
         <article class="svc">
@@ -730,6 +805,74 @@
       </div>
     </section>
 
+    <!-- ================= AGENDAMENTO ================= -->
+    <section id="agendar">
+      <div class="wrap">
+        <div class="agenda">
+          <h2>Agende seu horário</h2>
+          <p>Escolha o serviço, o dia e a hora que você quer. O pedido vai para o WhatsApp da EletriZero, que confirma se pode atender nesse horário ou sugere outro — o agendamento só vale depois dessa confirmação.</p>
+
+          <div class="visit-price">
+            <span class="vp-label">Visita técnica</span>
+            <span class="vp-value">R$ 150</span>
+            <span class="vp-note">Valor abatido do total quando você fecha o serviço com a gente — e você já sabe quanto custa antes de pedir o agendamento.</span>
+          </div>
+
+          <span class="ag-label" id="lbl-ag-servico">1 · Qual serviço você quer agendar?</span>
+          <div class="ag-chips" role="group" aria-labelledby="lbl-ag-servico" id="ag-chips">
+            <button type="button" class="ag-chip" data-servico="Instalação de ar-condicionado" aria-pressed="true">Instalação de ar-condicionado</button>
+            <button type="button" class="ag-chip" data-servico="Infraestrutura para ar-condicionado" aria-pressed="false">Infraestrutura</button>
+            <button type="button" class="ag-chip" data-servico="Higienização de ar-condicionado" aria-pressed="false">Higienização</button>
+            <button type="button" class="ag-chip" data-servico="Manutenção de ar-condicionado" aria-pressed="false">Manutenção</button>
+            <button type="button" class="ag-chip" data-servico="Serviço elétrico" aria-pressed="false">Serviço elétrico</button>
+          </div>
+
+          <div id="ag-body">
+            <span class="ag-label" id="lbl-ag-dia">2 · Escolha o dia</span>
+            <div class="ag-days" role="group" aria-labelledby="lbl-ag-dia" id="ag-days"></div>
+            <p class="ag-note">Agenda aberta até quinta-feira, 17 de dezembro. A partir de sexta-feira, 18 de dezembro, a EletriZero entra em recesso e retorna em janeiro — por isso nenhum dia depois do dia 17 aparece aqui.</p>
+
+            <span class="ag-label" id="lbl-ag-hora">3 · Escolha a hora</span>
+            <div class="ag-times" role="group" aria-labelledby="lbl-ag-hora" id="ag-times"></div>
+
+            <div class="ag-grid">
+              <div class="ag-field">
+                <label class="ag-label" for="ag-nome">4 · Seu nome</label>
+                <input type="text" id="ag-nome" autocomplete="name" placeholder="Ex.: Maria Silva" />
+              </div>
+              <div class="ag-field">
+                <label class="ag-label" for="ag-cidade">Sua cidade</label>
+                <select id="ag-cidade">
+                  <option value="João Pessoa">João Pessoa</option>
+                  <option value="Bananeiras">Bananeiras</option>
+                  <option value="outra cidade da região">Outra cidade da região</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ag-preview">
+              <span class="ag-label">Seu pedido de agendamento</span>
+              <p id="ag-texto"></p>
+            </div>
+
+            <div class="ag-actions">
+              <a class="btn btn-wa" id="ag-whats" href="https://wa.me/5583993220393" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                Pedir confirmação pelo WhatsApp
+              </a>
+              <button type="button" class="btn btn-line-dark" id="ag-copiar">Copiar pedido</button>
+              <span class="copy-msg-dark" id="ag-msg" role="status" aria-live="polite"></span>
+            </div>
+            <p class="ag-note">Ao enviar, você está <strong>pedindo</strong> esse horário. A EletriZero responde no WhatsApp confirmando o atendimento ou sugerindo outro dia e hora.</p>
+          </div>
+
+          <div class="ag-empty" id="ag-empty" hidden>
+            <p>A agenda online está fechada no momento: a EletriZero está em recesso a partir de 18 de dezembro, com retorno em janeiro. Para falar sobre um serviço, chame no WhatsApp: <a href="https://wa.me/5583993220393" target="_blank" rel="noopener">(83) 99322-0393</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= INSTAGRAM ================= -->
     <section>
       <div class="wrap">
@@ -1005,6 +1148,195 @@
             direct();
           }
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* ---------- Agendamento ----------
+           A pessoa escolhe serviço, dia e hora e o pedido vai pronto para o
+           WhatsApp da EletriZero, que confirma (ou sugere outro horário) —
+           nada é confirmado automaticamente pelo site.
+           A agenda mostra os dias de hoje até 17/12/2026: a partir de
+           18/12/2026 a EletriZero está em recesso (retorno em janeiro),
+           então nenhum dia dessa data em diante entra na lista. */
+        var RECESSO = new Date(2026, 11, 18); /* 18 de dezembro de 2026 */
+        var HORAS = ['08:00', '10:00', '13:00', '15:00', '17:00'];
+        var DIAS_SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+        var DIAS_CURTO = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+        var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+        var chips = Array.prototype.slice.call(document.querySelectorAll('#ag-chips .ag-chip'));
+        var daysBox = document.getElementById('ag-days');
+        var timesBox = document.getElementById('ag-times');
+        var nome = document.getElementById('ag-nome');
+        var cidade = document.getElementById('ag-cidade');
+        var texto = document.getElementById('ag-texto');
+        var whats = document.getElementById('ag-whats');
+        var copiar = document.getElementById('ag-copiar');
+        var msg = document.getElementById('ag-msg');
+        var body = document.getElementById('ag-body');
+        var empty = document.getElementById('ag-empty');
+
+        var servico = 'Instalação de ar-condicionado';
+        var diaSel = null;   /* Date escolhida */
+        var horaSel = null;  /* '08:00' etc. */
+
+        function mesmoDia(a, b) {
+          return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+        }
+        function dataLonga(d) {
+          return DIAS_SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear();
+        }
+
+        /* Monta a lista de dias: de hoje até a véspera do recesso,
+           no máximo 14 dias. Domingo aparece como fechado. */
+        var hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        var dias = [];
+        for (var i = 0; i < 14; i++) {
+          var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i);
+          if (d >= RECESSO) break;
+          dias.push(d);
+        }
+
+        if (!dias.length) {
+          body.hidden = true;
+          empty.hidden = false;
+          return;
+        }
+
+        dias.forEach(function (d) {
+          var fechado = d.getDay() === 0;
+          var b = document.createElement('button');
+          b.type = 'button';
+          if (fechado) {
+            b.className = 'ag-day closed';
+            b.disabled = true;
+            b.setAttribute('aria-label', dataLonga(d) + ' — fechado');
+          } else {
+            b.className = 'ag-day';
+            b.setAttribute('aria-pressed', 'false');
+            b.setAttribute('aria-label', 'Agendar em ' + dataLonga(d));
+            b.addEventListener('click', function () {
+              diaSel = d;
+              horaSel = null;
+              pintarDias();
+              pintarHoras();
+              montar();
+            });
+          }
+          var dow = document.createElement('span');
+          dow.className = 'dow';
+          dow.textContent = DIAS_CURTO[d.getDay()];
+          var dnum = document.createElement('span');
+          dnum.className = 'dnum';
+          dnum.textContent = d.getDate() + ' de ' + MESES[d.getMonth()];
+          var dnote = document.createElement('span');
+          dnote.className = 'dnote';
+          dnote.textContent = fechado ? 'Fechado' : (mesmoDia(d, hoje) ? 'Hoje' : 'Horários para pedir');
+          b.appendChild(dow);
+          b.appendChild(dnum);
+          b.appendChild(dnote);
+          daysBox.appendChild(b);
+        });
+
+        function pintarDias() {
+          Array.prototype.forEach.call(daysBox.children, function (b, idx) {
+            if (b.classList.contains('closed')) return;
+            b.setAttribute('aria-pressed', diaSel && mesmoDia(dias[idx], diaSel) ? 'true' : 'false');
+          });
+        }
+
+        function pintarHoras() {
+          timesBox.innerHTML = '';
+          if (!diaSel) return;
+          var agora = new Date();
+          var ehHoje = mesmoDia(diaSel, agora);
+          HORAS.forEach(function (h) {
+            /* Se o dia escolhido é hoje, esconde os horários que já passaram. */
+            if (ehHoje) {
+              var partes = h.split(':');
+              var slot = new Date(diaSel.getFullYear(), diaSel.getMonth(), diaSel.getDate(), parseInt(partes[0], 10), parseInt(partes[1], 10));
+              if (slot <= agora) return;
+            }
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ag-time';
+            b.textContent = h;
+            b.setAttribute('aria-pressed', horaSel === h ? 'true' : 'false');
+            b.addEventListener('click', function () {
+              horaSel = h;
+              pintarHoras();
+              montar();
+            });
+            timesBox.appendChild(b);
+          });
+          if (!timesBox.children.length) {
+            var p = document.createElement('p');
+            p.className = 'ag-note';
+            p.style.marginTop = '0';
+            p.textContent = 'Os horários de hoje já passaram. Escolha outro dia ou chame no WhatsApp: (83) 99322-0393.';
+            timesBox.appendChild(p);
+          }
+        }
+
+        function montar() {
+          var linhas = ['Olá! Vim pelo site da EletriZero e quero pedir um agendamento.', ''];
+          var n = nome.value.replace(/\s+/g, ' ').trim();
+          if (n) linhas.push('Nome: ' + n);
+          linhas.push('Serviço: ' + servico);
+          linhas.push('Cidade: ' + cidade.value);
+          if (diaSel) linhas.push('Dia: ' + dataLonga(diaSel));
+          if (horaSel) linhas.push('Hora: ' + horaSel);
+          linhas.push('', 'Você pode confirmar esse horário pra mim? Se não der, me sugere outro, por favor. Obrigado!');
+          texto.textContent = linhas.join('\n');
+          whats.href = 'https://wa.me/5583993220393?text=' + encodeURIComponent(texto.textContent);
+          msg.textContent = '';
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+            chip.setAttribute('aria-pressed', 'true');
+            servico = chip.getAttribute('data-servico');
+            montar();
+          });
+        });
+        nome.addEventListener('input', montar);
+        cidade.addEventListener('change', montar);
+
+        copiar.addEventListener('click', function () {
+          var t = texto.textContent;
+          function ok() { msg.textContent = 'Pedido copiado! Agora é só colar no WhatsApp.'; }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = t;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); ok(); }
+            catch (e) { msg.textContent = 'Selecione o pedido acima e copie manualmente.'; }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t).then(ok, fallback);
+          } else {
+            fallback();
+          }
+        });
+
+        /* Pré-seleciona o primeiro dia aberto e o primeiro horário dele. */
+        for (var j = 0; j < dias.length; j++) {
+          if (dias[j].getDay() !== 0) { diaSel = dias[j]; break; }
+        }
+        pintarDias();
+        pintarHoras();
+        if (timesBox.querySelector('.ag-time')) {
+          horaSel = timesBox.querySelector('.ag-time').textContent;
+          pintarHoras();
+        }
+        montar();
       })();
     </script>
   </body>
