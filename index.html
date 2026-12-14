@@ -810,6 +810,9 @@
             <button type="button" class="ag-chip" data-servico="Infraestrutura para ar-condicionado" aria-pressed="false">Infraestrutura</button>
             <button type="button" class="ag-chip" data-servico="Higienização de ar-condicionado" aria-pressed="false">Higienização</button>
             <button type="button" class="ag-chip" data-servico="Manutenção de ar-condicionado" aria-pressed="false">Manutenção</button>
+            <button type="button" class="ag-chip" data-servico="Correção de vazamentos" aria-pressed="false">Correção de vazamentos</button>
+            <button type="button" class="ag-chip" data-servico="Carga de gás" aria-pressed="false">Carga de gás</button>
+            <button type="button" class="ag-chip" data-servico="Desinstalação e reinstalação" aria-pressed="false">Desinstalação e reinstalação</button>
             <button type="button" class="ag-chip" data-servico="Serviço elétrico" aria-pressed="false">Serviço elétrico</button>
           </div>
 
@@ -832,6 +835,37 @@
                   <option value="João Pessoa">João Pessoa</option>
                   <option value="Bananeiras">Bananeiras</option>
                   <option value="outra cidade da região">Outra cidade da região</option>
+                </select>
+              </div>
+              <div class="ag-field">
+                <label class="ag-label" for="ag-marca">Marca do ar-condicionado (se souber)</label>
+                <select id="ag-marca">
+                  <option value="">Selecione a marca (opcional)</option>
+                  <option value="Daikin">Daikin</option>
+                  <option value="LG">LG</option>
+                  <option value="Midea">Midea</option>
+                  <option value="Elgin">Elgin</option>
+                  <option value="Electrolux">Electrolux</option>
+                  <option value="Gree">Gree</option>
+                  <option value="TCL">TCL</option>
+                  <option value="Samsung">Samsung</option>
+                  <option value="Fujitsu">Fujitsu</option>
+                  <option value="Carrier">Carrier</option>
+                  <option value="Springer">Springer</option>
+                  <option value="Consul">Consul</option>
+                  <option value="Philco">Philco</option>
+                  <option value="Agratto">Agratto</option>
+                  <option value="Komeco">Komeco</option>
+                  <option value="York">York</option>
+                  <option value="Hitachi">Hitachi</option>
+                  <option value="Mitsubishi">Mitsubishi</option>
+                  <option value="Panasonic">Panasonic</option>
+                  <option value="Toshiba">Toshiba</option>
+                  <option value="Ventisol">Ventisol</option>
+                  <option value="EOS">EOS</option>
+                  <option value="Britânia">Britânia</option>
+                  <option value="Outra marca">Outra marca</option>
+                  <option value="Não sei a marca">Não sei a marca</option>
                 </select>
               </div>
             </div>
@@ -1110,6 +1144,7 @@
         var timesBox = document.getElementById('ag-times');
         var nome = document.getElementById('ag-nome');
         var cidade = document.getElementById('ag-cidade');
+        var marca = document.getElementById('ag-marca');
         var texto = document.getElementById('ag-texto');
         var whats = document.getElementById('ag-whats');
         var copiar = document.getElementById('ag-copiar');
@@ -1226,6 +1261,7 @@
           var n = nome.value.replace(/\s+/g, ' ').trim();
           if (n) linhas.push('Nome: ' + n);
           linhas.push('Serviço: ' + servico);
+          if (marca.value) linhas.push('Marca do ar-condicionado: ' + marca.value);
           linhas.push('Cidade: ' + cidade.value);
           if (diaSel) linhas.push('Dia: ' + dataLonga(diaSel));
           if (horaSel) linhas.push('Hora: ' + horaSel);
@@ -1245,6 +1281,7 @@
         });
         nome.addEventListener('input', montar);
         cidade.addEventListener('change', montar);
+        marca.addEventListener('change', montar);
 
         copiar.addEventListener('click', function () {
           var t = texto.textContent;
