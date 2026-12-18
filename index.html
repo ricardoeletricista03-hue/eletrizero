@@ -699,7 +699,7 @@
               <span class="review-avatar av-5" aria-hidden="true">LS</span>
               <div>
                 <strong>Luis Antonio de Sousa</strong>
-                <span>no Google</span>
+                <span>há 16 horas · no Google</span>
               </div>
             </div>
             <span class="g-stars" role="img" aria-label="5 de 5 estrelas">
@@ -786,7 +786,7 @@
 
         </div>
 
-        <p class="g-note">O perfil tem <strong>20 avaliações no total</strong>, todas com 5 estrelas. Aqui estão 5 das avaliações do perfil — as demais estão no Google.</p>
+        <p class="g-note">O perfil tem <strong>20 avaliações no total</strong>, todas com 5 estrelas. Aqui estão as 5 avaliações com texto que aparecem no perfil — as demais estão no Google.</p>
         <p class="g-cta-text">Já foi atendido pela EletriZero? Sua avaliação ajuda demais!</p>
         <div class="g-actions">
           <a class="btn btn-review" href="https://search.google.com/local/writereview?placeid=ChIJr1V2lzj4xE4R5tOW9nBPCJE" target="_blank" rel="noopener">⭐ Avalie a gente no Google</a>
@@ -823,7 +823,7 @@
           <div id="ag-body">
             <span class="ag-label" id="lbl-ag-dia">2 · Escolha o dia</span>
             <div class="ag-days" role="group" aria-labelledby="lbl-ag-dia" id="ag-days"></div>
-            <p class="ag-note">Dias disponíveis: 21, 22, 28, 29 e 30 de dezembro (dia todo), 23 de dezembro pela manhã e 24 de dezembro até 11h. Os dias 16 e 17 estão com a agenda cheia, sem horário disponível. Depois do dia 30, a EletriZero entra em recesso e retorna em janeiro. Sábado e domingo o atendimento é só para urgência pelo WhatsApp.</p>
+            <p class="ag-note">Dias 21, 22 e 23 de dezembro com a agenda cheia, sem horário disponível. Dia 24 de dezembro aberto até 11h. Dias 28, 29 e 30 de dezembro dia todo. Depois do dia 30, a EletriZero entra em recesso e retorna em janeiro. Sábado e domingo o atendimento é só para urgência pelo WhatsApp.</p>
 
             <span class="ag-label" id="lbl-ag-hora">3 · Escolha a hora</span>
             <div class="ag-times" role="group" aria-labelledby="lbl-ag-hora" id="ag-times"></div>
@@ -1121,11 +1121,11 @@
            WhatsApp da EletriZero, que confirma (ou sugere outro horário) —
            nada é confirmado automaticamente pelo site.
            Calendário de fim de ano de 2026: a agenda mostra os dias de
-           16/12 a 30/12/2026 (dias passados ficam ocultos). 16 e 17/12
-           estão com a agenda cheia; 18, 19, 20, 25, 26 e 27/12 estão
+           16/12 a 30/12/2026 (dias passados ficam ocultos). 16, 17, 21, 22
+           e 23/12 estão com a agenda cheia; 18, 19, 20, 25, 26 e 27/12 estão
            fechados (sábado e domingo, só urgência pelo WhatsApp);
-           21, 22, 28, 29 e 30/12 têm o dia todo disponível;
-           23/12 é só pela manhã e 24/12 é até 11h. A partir de
+           28, 29 e 30/12 têm o dia todo disponível;
+           24/12 é até 11h. A partir de
            31/12/2026 a EletriZero entra em recesso (retorno em janeiro),
            então nenhum dia dessa data em diante entra na lista.
            Nos dias de dia todo, o atendimento é das 07:30 às 16:00,
@@ -1133,24 +1133,21 @@
         var INICIO = new Date(2026, 11, 16); /* 16 de dezembro de 2026 */
         var FIM = new Date(2026, 11, 30); /* 30 de dezembro de 2026, inclusive */
         var HORAS = ['07:30', '09:00', '10:30', '12:00', '13:30', '15:00'];
-        var HORAS_MANHA = ['07:30', '09:00', '10:30']; /* 23/12 */
         var HORAS_ATE_11 = ['07:30', '09:00']; /* 24/12 */
 
         /* Estado de cada dia do calendário: aberto (com os horários dele),
            agenda cheia ou fechado. */
         function infoDia(d) {
           switch (d.getDate()) {
-            case 16: case 17:
+            case 16: case 17: case 21: case 22: case 23:
               return { aberto: false, nota: 'Agenda cheia', aria: 'agenda cheia, sem horário disponível' };
             case 18: case 25:
               return { aberto: false, nota: 'Fechado', aria: 'fechado, sem agendamento' };
             case 19: case 20: case 26: case 27:
               return { aberto: false, nota: 'Fechado · só urgência', aria: 'fechado, atendimento só para urgência pelo WhatsApp' };
-            case 23:
-              return { aberto: true, nota: 'Só pela manhã', horas: HORAS_MANHA };
             case 24:
               return { aberto: true, nota: 'Até 11h', horas: HORAS_ATE_11 };
-            default: /* 21, 22, 28, 29 e 30 */
+            default: /* 28, 29 e 30 */
               return { aberto: true, nota: 'Dia todo', horas: HORAS };
           }
         }
